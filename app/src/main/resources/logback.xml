@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false">
+
+  <property name="LOG_DIR" value="${LOG_DIR:-../logs}"/>
+
+  <!-- Console appender: use encoder instead of layout -->
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] [%-5level] %logger{40} - %message%n</pattern>
+      <!-- optional but nice: -->
+      <!-- <charset>UTF-8</charset> -->
+    </encoder>
+  </appender>
+
+  <!-- Rolling file appender (already OK) -->
+  <appender name="FILE-ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_DIR}/app.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/archived/app.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize>
+      <totalSizeCap>20GB</totalSizeCap>
+      <maxHistory>60</maxHistory>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+      <!-- <charset>UTF-8</charset> -->
+    </encoder>
+  </appender>
+
+  <!-- Async wrapper around file appender -->
+  <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+    <queueSize>512</queueSize>
+    <appender-ref ref="FILE-ROLLING"/>
+  </appender>
+
+  <!-- App-specific logger -->
+  <logger name="com.sam" level="info" additivity="false">
+    <appender-ref ref="ASYNC"/>
+    <appender-ref ref="CONSOLE"/>
+  </logger>
+
+  <!-- Root logger -->
+  <root level="info">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="ASYNC"/>
+  </root>
+
+</configuration>

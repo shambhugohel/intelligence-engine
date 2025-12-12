@@ -1,0 +1,33 @@
+plugins {
+    id 'groovy'
+    alias(libs.plugins.spring.dependency.management)
+}
+
+dependencyManagement {
+    imports {
+        mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':service')
+    implementation project(':app')
+    implementation project(':rule-engine')
+
+    implementation libs.groovy
+    implementation libs.scala.library
+    implementation libs.slf4j.api
+    implementation libs.kotlin.stdlib
+    testImplementation libs.spock.core
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        showStandardStreams = true
+        exceptionFormat = 'full'
+    }
+}

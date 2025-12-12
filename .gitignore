@@ -1,0 +1,112 @@
+# Spring Initializr helper
+HELP.md
+
+# Gradle build output (all modules)
+.gradle/
+build/
+out/
+target/
+**/build/
+**/out/
+**/target/
+
+# Gradle cache
+.gradle/
+**/.gradle/
+
+# Keep wrapper (recommended)
+!gradle/wrapper/*
+!gradle/wrapper/gradle-wrapper.jar
+!gradlew
+!gradlew.bat
+
+# Project configuration
+**/.gradletasknamecache
+
+########################################
+# JVM languages (Java, Kotlin, Scala, Clojure)
+########################################
+
+# compiled output
+*.class
+*.ktlcache
+*.kts
+*.scalaobj
+*.cljcache
+*.cljc.cache
+*.cpcache
+
+# Package outputs (upload only final distribution)
+*.jar
+*.war
+*.ear
+
+########################################
+# Logs + temporary outputs
+########################################
+
+*.log
+*.tmp
+*.swp
+*.bak
+
+logs/
+debug/
+tmp/
+temp/
+
+########################################
+# IntelliJ IDEA
+########################################
+
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ignore per module build
+**/.idea
+**/*.iml
+
+########################################
+# Eclipse / STS
+########################################
+
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+
+bin/
+**/bin/
+
+########################################
+# NetBeans
+########################################
+
+nbproject/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+########################################
+# VS Code
+########################################
+
+.vscode/
+
+########################################
+# OS files
+########################################
+
+.DS_Store
+Thumbs.db
+Desktop.ini

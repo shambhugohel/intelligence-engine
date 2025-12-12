@@ -1,0 +1,38 @@
+[versions]
+java = "21"
+springBoot = "3.4.0"
+springDependencyManagement = "1.1.7"
+kotlin = "1.9.22"
+scala = "3.3.1"
+clojure = "1.11.1"
+clojurephant = "0.9.1"
+groovy = "4.0.18"
+spock = "2.4-M1-groovy-4.0"
+junit = "5.10.1"
+junitPlatform = "1.10.1"
+
+[libraries]
+# Core Languages
+scala-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+clojure = { module = "org.clojure:clojure", version.ref = "clojure" }
+groovy = { module = "org.apache.groovy:groovy", version.ref = "groovy" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version = "2.0.12" }
+
+# Spring Boot
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+# Config
+typesafe-config = { module = "com.typesafe:config", version = "1.4.3" }
+
+# Testing
+spock-core = { module = "org.spockframework:spock-core", version.ref = "spock" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+clojure = { id = "dev.clojurephant.clojure", version.ref = "clojurephant" }
